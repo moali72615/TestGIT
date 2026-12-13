@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Security monitor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue">SYSTEM SECURITY</span><h1>Security monitoring</h1><p>Authentication events and sensitive administrative activities from this local installation.</p></div></div>
+<div class="card-grid three"><article class="stat-card"><span class="stat-label">EVENTS SHOWN</span><strong>{{ logs|length }}</strong><small>Most recent first (up to 200)</small></article><article class="stat-card"><span class="stat-label">NON-SUCCESS EVENTS</span><strong>{{ failed }}</strong><small>Includes failed and blocked sign-ins</small></article><article class="stat-card"><span class="stat-label">LOG FILE</span><strong>HMAC</strong><small>Integrity checked on read</small></article></div>
+<section class="panel table-panel"><div class="panel-title"><div><h2>Activity log</h2><p>Never record passwords or submitted form secrets in this log.</p></div></div><div class="table-scroll"><table><thead><tr><th>TIME</th><th>USER / IDENTITY</th><th>EVENT</th><th>DETAIL</th><th>RESULT</th></tr></thead><tbody>{% for item in logs %}<tr><td>{{ item.time }}</td><td>{{ item.user_id }}</td><td>{{ item.action|replace('_',' ')|title }}</td><td>{{ item.detail }}</td><td><span class="badge {{ 'positive' if item.outcome == 'success' else 'warning' }}">{{ item.outcome|capitalize }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty-state">No security events have been recorded.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

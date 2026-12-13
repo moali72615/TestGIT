@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+data/*.json
+data/.app_secret
+data/*.tmp
+backups/

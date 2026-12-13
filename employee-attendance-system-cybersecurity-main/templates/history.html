@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Attendance history{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue">YOUR RECORDS</span><h1>Attendance history</h1><p>Your personal attendance records, stored locally and protected with an integrity check.</p></div></div>
+<div class="card-grid three"><article class="stat-card"><span class="stat-label">PRESENT DAYS</span><strong>{{ present }}</strong><small>Recorded check-ins</small></article><article class="stat-card"><span class="stat-label">LATE ARRIVALS</span><strong>{{ late }}</strong><small>After 9:00 AM</small></article><article class="stat-card"><span class="stat-label">TOTAL RECORDS</span><strong>{{ rows|length }}</strong><small>All recorded workdays</small></article></div>
+<section class="panel table-panel"><div class="panel-title"><div><h2>All records</h2><p>Newest attendance first</p></div><a class="button secondary small" href="{{ url_for('attendance_page') }}">Mark attendance</a></div>{% if rows %}<div class="table-scroll"><table><thead><tr><th>DATE</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>STATUS</th></tr></thead><tbody>{% for row in rows %}<tr><td>{{ row.date }}</td><td>{{ row.check_in[11:16] if row.check_in else '—' }}</td><td>{{ row.check_out[11:16] if row.check_out else '—' }}</td><td><span class="badge {{ 'warning' if row.late else 'positive' }}">{{ 'Late' if row.late else 'Present' }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty-state">No attendance history yet.</p>{% endif %}</section>
+{% endblock %}

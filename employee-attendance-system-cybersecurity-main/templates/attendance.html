@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue">TIME & ATTENDANCE</span><h1>Daily attendance</h1><p>Record your workday check-in and check-out.</p></div><div class="date-pill">{{ now if now is defined else 'Local time' }} · {{ current_user.department }}</div></div>
+<div class="attendance-focus panel"><div class="clock-icon">◷</div><span class="eyebrow blue">TODAY · {{ '' }}</span><h2>{{ today_row.date if today_row else 'Ready when you are' }}</h2><p>Attendance is recorded once per day for your account.</p>
+{% if not today_row %}<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="check_in"><button class="button primary" type="submit">Check in now →</button></form>
+{% elif not today_row.check_out %}<div class="status-banner success-bg"><b>✓ Checked in at {{ today_row.check_in[11:16] }}</b><span>{% if today_row.late %}Marked late (after 9:00 AM){% else %}You are marked present{% endif %}</span></div><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="check_out"><button class="button secondary" type="submit">Check out</button></form>
+{% else %}<div class="status-banner success-bg"><b>Workday complete</b><span>In {{ today_row.check_in[11:16] }} · Out {{ today_row.check_out[11:16] }}</span></div>{% endif %}
+</div>
+<div class="notice"><b>How it works</b><span>Check-in after 9:00 AM local time is marked late. Records are associated with your account and cannot be changed by employee users.</span></div>
+{% endblock %}

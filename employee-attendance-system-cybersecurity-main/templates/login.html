@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-promo">
+    <div class="brand brand-light"><span class="brand-mark">C</span><span>CyberSolutions<small>PEOPLE OPERATIONS</small></span></div>
+    <div class="promo-copy"><span class="eyebrow">PEOPLE. PRESENT. PROTECTED.</span><h1>Make every<br>workday count.</h1><p>A secure workspace for attendance, team visibility, and responsible data protection.</p></div>
+    <div class="promo-footer">LOCAL DEMO ENVIRONMENT <span>•</span> DATA STAYS ON THIS DEVICE</div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card"><span class="eyebrow blue">WELCOME BACK</span><h2>Sign in to your account</h2><p class="muted">Use your employee ID or registered email address.</p>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label>User ID or email<input name="identity" autocomplete="username" maxlength="100" required autofocus></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+        <button class="button primary full" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="demo-hint"><b>Demo sign-ins</b><span>Employee: EMP001 · Manager: MGR001 · Admin: ADM001</span><small>Demo passwords are listed in README.md.</small></div>
+      <p class="login-foot">Protected with password hashing, access controls, and local security monitoring.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

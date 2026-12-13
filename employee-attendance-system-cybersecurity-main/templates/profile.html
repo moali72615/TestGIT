@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow blue">ACCOUNT SETTINGS</span><h1>My profile</h1><p>Review your account information and update your name or department.</p></div></div>
+<section class="panel profile-card"><div class="profile-top"><span class="avatar large">{{ current_user.name[:1] }}</span><div><h2>{{ current_user.name }}</h2><span class="badge">{{ current_user.role|capitalize }}</span></div></div><form method="post" class="form-stack profile-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>Employee ID<input value="{{ current_user.id }}" disabled></label><label>Email address<input value="{{ current_user.email }}" disabled></label><label>Full name<input name="name" maxlength="80" value="{{ current_user.name }}" required></label><label>Department<input name="department" maxlength="60" value="{{ current_user.department }}" required></label><button class="button primary" type="submit">Save profile</button></form></section>
+{% endblock %}
